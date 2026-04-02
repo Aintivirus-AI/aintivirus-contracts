@@ -1,0 +1,30 @@
+name: hardhat
+on:
+  pull_request:
+    paths:
+      - "test/**/*.ts"
+      - "contracts/**/*.sol"
+      - package*.json
+      - ".github/workflows/hardhat.yml"
+
+jobs:
+  run_hardhat_tests:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Use nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Run npm install
+        run: npm i
+
+      - name: Running tests
+        run: npm test
+        env:
+          FORK_NODE_URL: ${{ secrets.FORK_NODE_URL }}
